@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Diversão com Bandeiras</string>
+    <string name="title_activity_main">Diversão com Bandeiras</string>
+    <string name="package_name">com.wox404.diversaocombandeiras</string>
+    <string name="custom_url_scheme">com.wox404.diversaocombandeiras</string>
+</resources>

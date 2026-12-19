@@ -1,0 +1,8 @@
+{
+  "appId": "com.wox404.diversaocombandeiras",
+  "appName": "Diversão com Bandeiras",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#3b129e"
+  }
+}
