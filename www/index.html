@@ -75,7 +75,7 @@ nav svg{width:24px;height:24px}nav [aria-current]{color:var(--ac)}
 /* abertura */
 #abre{position:fixed;inset:0;z-index:9;background:#000;color:#fff;display:grid;place-items:center;cursor:pointer;overflow:hidden}
 #abre .um,#abre .dois{grid-area:1/1;display:grid;justify-items:center;text-align:center}
-#abre .um{animation:fade 2.6s ease-in-out forwards}#abre .um svg{width:min(34vw,150px);filter:drop-shadow(0 0 24px rgba(140,100,255,.55))}
+#abre .um{animation:fade 2.6s ease-in-out forwards}#abre .um svg{width:min(34vw,150px)}
 #abre .wox{margin-top:18px;font-weight:800;font-size:22px;letter-spacing:.32em;padding-left:.32em}#abre .wox span{color:#a08bff}
 #abre .brilho{position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,rgba(120,80,255,.35),transparent 45%);animation:fade 2.6s ease-in-out forwards}
 #abre .dois{opacity:0;animation:fade2 1.4s 2.6s ease-out forwards}#abre .dois h1{font-size:clamp(34px,10vw,48px);letter-spacing:-.03em;line-height:1.05}#abre .dois p{color:#9aa1b2;font-weight:600}
@@ -104,10 +104,10 @@ h1,h2,h3{letter-spacing:-.01em;font-weight:900}
 .toast{border-radius:18px}
 #abre{background:radial-gradient(circle at 50% 45%,#7a3cff,#3b129e 55%,#1e0757)}
 #abre .brilho{background:radial-gradient(circle at 50% 46%,rgba(255,255,255,.22),transparent 40%);animation:fade 3.4s cubic-bezier(.4,0,.2,1) forwards}
-#abre .um{animation:suave 3.4s cubic-bezier(.4,0,.2,1) forwards}#abre .um svg{filter:drop-shadow(0 8px 30px rgba(0,0,0,.35))}#abre .wox span{color:#ffcc4d}
+#abre .um{animation:suave 3.4s cubic-bezier(.4,0,.2,1) forwards}#abre .um,#abre .dois,#abre .brilho{will-change:opacity,transform}#abre .wox span{color:#ffcc4d}
 #abre .dois{animation:fade2 1.6s 3.3s cubic-bezier(.2,.7,.2,1) forwards}#abre .dois p{color:#d9ccff}
 #abre.fora{animation:sai .8s ease forwards}
-@keyframes suave{0%{opacity:0;transform:scale(.97);filter:blur(6px)}30%,72%{opacity:1;transform:none;filter:none}100%{opacity:0;transform:scale(1.02);filter:blur(4px)}}
+@keyframes suave{0%{opacity:0;transform:scale(.96)}30%,72%{opacity:1;transform:none}100%{opacity:0;transform:scale(1.02)}}
 
 .st-top{background:var(--m);color:#fff;border-radius:0 0 28px 28px;box-shadow:0 6px 0 rgba(0,0,0,.12)}.st-top .gtop>button{color:#fff}.st-top .w{padding-block:12px 22px}
 .st-h{display:flex;gap:14px;align-items:center;margin-top:6px}.st-h .ico{width:60px;height:60px;border-radius:18px;background:rgba(255,255,255,.22);color:#fff}.st-h .ico svg{width:32px;height:32px}.st-h p{opacity:.92;font-weight:700}
@@ -181,7 +181,7 @@ const init=()=>{if(ac)return;try{ac=new (window.AudioContext||window.webkitAudio
 ['menu','acerto','erro','inicio','jogo'].forEach(k=>fetch('sons/'+k+'.mp3').then(r=>r.arrayBuffer()).then(x=>ac.decodeAudioData(x)).then(b=>{Bf[k]=b;if(k==='menu'||k==='jogo'){atual='?';atualiza()}}).catch(()=>{}))};
 const play=(k,v=1)=>{if(!ac||!Bf[k])return;const t=ac.currentTime;mg.gain.cancelScheduledValues(t);mg.gain.setValueAtTime(mg.gain.value,t);mg.gain.linearRampToValueAtTime(.1,t+.04);mg.gain.setValueAtTime(.1,t+.5);mg.gain.linearRampToValueAtTime(.3,t+1);const s=ac.createBufferSource(),g=ac.createGain();g.gain.value=v;s.buffer=Bf[k];s.connect(g);g.connect(fg);s.start()};
 const faixa=k=>{if(src[k]||!Bf[k])return;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=Bf[k];s.loop=true;s.loopStart=0;s.loopEnd=Math.min(LOOP[k],Bf[k].duration);g.gain.value=0;s.connect(g);g.connect(mg);s.start();src[k]=s;gn[k]=g};
-const atualiza=()=>{if(!ac)return;const alvo=S.musica&&!document.hidden?(V==='jogo'?'jogo':'menu'):'';if(alvo===atual)return;const t=ac.currentTime;
+const atualiza=()=>{if(!ac)return;const alvo=S.musica&&!document.hidden&&!document.getElementById('abre')?(V==='jogo'?'jogo':'menu'):'';if(alvo===atual)return;const t=ac.currentTime;
 if(alvo==='jogo'&&src.jogo){try{src.jogo.stop(t+.5)}catch{}delete src.jogo}
 for(const k of ['menu','jogo']){if(k===alvo)faixa(k);const g=gn[k];if(!g)continue;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(k===alvo?1:0,t+(k===alvo?.6:.5))}
 if(alvo==='jogo'&&atual==='menu'&&S.efeitos)play('inicio',.8);atual=alvo};
@@ -381,20 +381,21 @@ prox:()=>{if(G.res==null)return false;if(M==='rel'){if(Date.now()>=G.fimEm){acab
 sair:()=>{G.sai=true;G.rr=G.fimEm-Date.now();G.acum=decorrido();G.pausa=true;G.resto=G.lim-Date.now()},fica:()=>{G.sai=false;if(M==='rel')G.fimEm=Date.now()+G.rr;G.pausa=false;G.ini=Date.now();G.lim=Date.now()+Math.max(0,G.resto)},saiu:()=>{G=null;V='setup'},
 filtro:v=>{filtro=v},vista:v=>{vista=v},capa:v=>{S.capa=v;salva()},som:v=>{S[v]=!S[v];salva();if(v==='musica')SOM.musica();else if(S.efeitos)SOM.ok()},semfoto:()=>{S.foto=''},ficha:v=>{ficha=v},fechaficha:()=>{ficha=null;conq=null},conq:v=>{conq=+v},regmenu:()=>{regmenu=true},tema:v=>{S.tema=v;salva()},abertura:()=>{abertura()},
 pedezera:()=>{zera=true},naozera:()=>{zera=false},zerar:()=>{S=novo();zera=false;salva()}};
-document.addEventListener('pointerdown',()=>SOM.acorda(),true);app.addEventListener('click',e=>{if(e.target.classList.contains('sheet')){fecha();return}const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,v=b.dataset.v;if(a==='fechaficha'){fecha();return}if(a==='prox'){avanca();return}if(a==='reg'&&regmenu){S.reg=v;salva();fecha();return}if(X[a](v)===false)return;R();
+document.addEventListener('pointerdown',()=>{if(!document.getElementById('abre'))SOM.acorda()},true);app.addEventListener('click',e=>{if(e.target.classList.contains('sheet')){fecha();return}const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,v=b.dataset.v;if(a==='fechaficha'){fecha();return}if(a==='prox'){avanca();return}if(a==='reg'&&regmenu){S.reg=v;salva();fecha();return}if(X[a](v)===false)return;R();
 const f=a==='resp'?app.querySelector('[data-a=prox]'):a==='ficha'?app.querySelector('.sheet .go'):null;f?.focus({preventScroll:true})});
 app.addEventListener('input',e=>{const t=e.target;if(['nome','idade','bio'].includes(t.id)){S[t.id]=t.value.slice(0,t.id==='idade'?3:80);salva()}});
 app.addEventListener('change',e=>{const t=e.target;if(t.id==='nac'){S.nac=t.value;salva()}if(t.id==='foto'&&t.files[0]){corte(t.files[0]);t.value=''}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(ficha||conq!=null||regmenu))fecha()});
-const abertura=()=>{document.getElementById('abre')?.remove();const d=document.createElement('div');d.id='abre';
-d.innerHTML=`<div class="brilho"></div><div class="um">${coruja}<div class="wox">WOX <span>404</span></div></div><div class="dois"><h1>Diversão<br>com Bandeiras</h1><p>Conheça o mundo, uma bandeira por vez.</p></div>`;
-let fe=0;const fora=()=>{if(fe++)return;d.classList.add('fora');setTimeout(()=>d.remove(),850)};d.onclick=fora;document.body.append(d);setTimeout(fora,5600)};
+const abertura=(vazia)=>{document.getElementById('abre')?.remove();const d=document.createElement('div');d.id='abre';document.body.append(d);
+const roda=()=>{d.innerHTML=`<div class="brilho"></div><div class="um">${coruja}<div class="wox">WOX <span>404</span></div></div><div class="dois"><h1>Diversão<br>com Bandeiras</h1><p>Conheça o mundo, uma bandeira por vez.</p></div>`;
+let fe=0;const fora=()=>{if(fe++)return;d.classList.add('fora');setTimeout(()=>{d.remove();SOM.init();SOM.musica()},850)};d.onclick=fora;setTimeout(fora,5600)};
+if(vazia)return roda;roda()};
 window.__q=()=>G&&G.q;
 
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({S,V,M,filtro}));
-const ini=async d=>{if(!(d&&d.S))abertura();SOM.init();const r=await fetch('paises.json');P=await r.json();try{CUR=await (await fetch('curiosidades.json')).json()}catch{}for(const p of P)B[p.id]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(p.svg);
-if(d&&d.S){S={...novo(),...d.S};M=d.M;filtro=d.filtro||'mundo';V=d.V==='jogo'||d.V==='fim'?'home':d.V;R()}else R()};
+const ini=async d=>{const inicia=!(d&&d.S)?abertura(true):null;if(!inicia)SOM.init();const r=await fetch('paises.json');P=await r.json();try{CUR=await (await fetch('curiosidades.json')).json()}catch{}for(const p of P)B[p.id]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(p.svg);
+if(d&&d.S){S={...novo(),...d.S};M=d.M;filtro=d.filtro||'mundo';V=d.V==='jogo'||d.V==='fim'?'home':d.V;R()}else R();if(inicia)requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(inicia,60)))};
 hot?.ready?hot.ready(ini):ini(hot?.data);
 }</script>
 </body></html>
