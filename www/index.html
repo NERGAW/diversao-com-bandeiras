@@ -1,8 +1,8 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#3b129e"><title>Diversão com Bandeiras</title>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#2a0c78"><title>Diversão com Bandeiras</title>
 <meta name="claude:search" content="Diversão com Bandeiras, jogo mobile de geografia da Wox 404 para treinar bandeiras, capitais e cores das bandeiras de 197 países. Cada bandeira desbloqueada mostra uma curiosidade do país. Tem perfil com foto, idade, nacionalidade e conquistas, seis modos, filtros por continente e hemisfério, três dificuldades, cronômetro com pontos por velocidade e recordes, desafio relâmpago, álbum de bandeiras e perfil. Visual limpo e moderno com tema claro e escuro e abertura animada com a coruja da Wox 404, parecida com a abertura de um console.">
 
 
-<style>@font-face{font-family:Nunito;font-weight:600;font-display:swap;src:url(fonts/nunito-latin-600-normal.woff2) format('woff2')}@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(fonts/nunito-latin-700-normal.woff2) format('woff2')}@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(fonts/nunito-latin-800-normal.woff2) format('woff2')}@font-face{font-family:Nunito;font-weight:900;font-display:swap;src:url(fonts/nunito-latin-900-normal.woff2) format('woff2')}body{margin:0}:root{padding:env(safe-area-inset-top) 0 0}
+<style>@font-face{font-family:Nunito;font-weight:600;font-display:swap;src:url(fonts/nunito-latin-600-normal.woff2) format('woff2')}@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(fonts/nunito-latin-700-normal.woff2) format('woff2')}@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(fonts/nunito-latin-800-normal.woff2) format('woff2')}@font-face{font-family:Nunito;font-weight:900;font-display:swap;src:url(fonts/nunito-latin-900-normal.woff2) format('woff2')}html{background:#2a0c78}body{margin:0}:root{padding:env(safe-area-inset-top) 0 0}
 :root{color-scheme:light dark;--bg:light-dark(#f5f6f8,#0c0e13);--sf:light-dark(#fff,#161922);--ink:light-dark(#10131a,#eef0f5);--dim:light-dark(#646b7a,#9aa1b2);--line:light-dark(#e4e7ec,#262a36);--ac:light-dark(#5b3fd6,#a08bff);--acs:light-dark(#efebff,#231d40);--ok:light-dark(#108a4a,#4ad68a);--oks:light-dark(#e3f6ea,#0f2a1d);--no:light-dark(#cf2a3c,#ff7d8b);--nos:light-dark(#fde7ea,#331419);--gold:#f2b400}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}:root[data-t=claro]{color-scheme:light}:root[data-t=escuro]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html,body{height:100%}
@@ -159,9 +159,10 @@ h1,h2,h3{letter-spacing:-.01em;font-weight:900}
 .zoom{display:flex;align-items:center;gap:12px;margin:18px auto;max-width:340px;font-weight:900;font-size:20px}.zoom input{flex:1;accent-color:#a08bff;height:30px;box-shadow:none;border:0;padding:0;background:none}
 .ct-b{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ct-b .sec{color:var(--ink)}
 .tg{width:100%;display:flex;align-items:center;justify-content:space-between;font-weight:700;padding:10px 0}.tg+.tg{border-top:1px solid var(--line)}.tg i{width:50px;height:30px;border-radius:15px;background:var(--line);position:relative;transition:background .2s}.tg i::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}.tg[aria-pressed=true] i{background:var(--ok)}.tg[aria-pressed=true] i::after{transform:translateX(20px)}
+.eng{min-height:0;width:30px;height:30px;color:var(--dim);display:grid;place-items:center}.eng svg{width:22px!important;height:22px!important}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}#abre .um{opacity:0}}
 </style>
-</head><body><div id="app"><p style="padding:40px 20px;font-weight:700">Carregando…</p></div>
+</head><body><div id="app"></div>
 <script>{
 const REG=[['mundo','Mundo todo'],['as','América do Sul'],['an','América do Norte e Central'],['eu','Europa'],['af','África'],['ai','Ásia'],['oc','Oceania'],['n','Hemisfério Norte'],['s','Hemisfério Sul']];
 const CORES={vermelho:'#d52b1e',laranja:'#ff8a1f',amarelo:'#ffd200',verde:'#169b45',azul:'#1f5fc6',branco:'#ffffff',preto:'#151515'},ORD=Object.keys(CORES);
@@ -175,27 +176,18 @@ const DIF=[['Fácil','Opções de outros continentes'],['Médio','Opções do me
 // ---------- estado ----------
 const dia=(d=0)=>{const x=new Date();x.setDate(x.getDate()-d);return x.getFullYear()+'-'+(x.getMonth()+1)+'-'+x.getDate()};
 const novo=()=>({nome:'',xp:0,st:{},pt:{},tp:{},alb:{},cap:{},jog:0,ac:0,tot:0,seq:0,dia:'',tema:'auto',foto:'',idade:'',nac:'',bio:'',capa:'#8b5cf6',efeitos:true,musica:true,reg:'mundo',dif:0,rel:0});
-const SOM=(()=>{let ac=null,mg=null,fg=null,tm=null,nb=null,prox=0,passo=0,modo='';
-const F=n=>440*2**((n-69)/12);
-const ctx=()=>{if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.gain.value=0;mg.connect(ac.destination);fg=ac.createGain();fg.gain.value=.7;fg.connect(ac.destination);
-nb=ac.createBuffer(1,ac.sampleRate*.2,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}catch{return null}}if(ac.state==='suspended')ac.resume();return ac};
-const tom=(f,t0,dur,vol,out,tipo='sine',f2)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=tipo;o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+dur);g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.008);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(g);g.connect(out);o.start(t0);o.stop(t0+dur+.05)};
-const ruido=(t0,dur,vol,hp,out)=>{const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=nb;f.type='highpass';f.frequency.value=hp;g.gain.setValueAtTime(vol,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);s.connect(f);f.connect(g);g.connect(out);s.start(t0);s.stop(t0+dur)};
-// menu: alegre, saltitante (Dó maior, 112 bpm)
-const MENU={sd:60/112/4,acordes:[[48,64,67,72],[45,64,69,72],[41,65,69,72],[43,62,67,71]],
-mel:[0,null,2,null,3,2,null,1,0,null,null,2,3,null,2,null],
-f(i,t){const c=this.acordes[Math.floor(i/16)%4],k=i%16;if(k%8===0)tom(F(c[0]),t,.45,.11,mg,'triangle');if(k%8===4)tom(F(c[0]+12),t,.2,.06,mg,'triangle');
-const m=this.mel[k];if(m!=null)tom(F(c[1+m%3]+(m===3?12:12)),t,.22,.05,mg,'square');if(k%4===2)ruido(t,.03,.035,7000,mg)}};
-// partida: energética (Lá menor, 132 bpm, com batida)
-const JOGO={sd:60/132/4,raiz:[45,41,43,40],
-f(i,t){const r=this.raiz[Math.floor(i/16)%4],k=i%16;if(k%4===0){tom(140,t,.16,.22,mg,'sine',45)}if(k%8===4)ruido(t,.09,.09,1800,mg);if(k%2===1)ruido(t,.025,.03,8000,mg);
-if(k%2===0)tom(F(r+(k%4===2?12:0)),t,.13,.08,mg,'sawtooth');const arp=[0,3,7,12,7,3,10,7];if(k%2===1)tom(F(r+24+arp[(i>>1)%8]),t,.12,.035,mg,'square')}};
-const agenda=()=>{if(!S.musica||document.hidden){prox=ac.currentTime;return}const m=V==='jogo'?JOGO:MENU,nm=V==='jogo'?'jogo':'menu';
-if(nm!==modo){modo=nm;passo=0;prox=Math.max(prox,ac.currentTime+.05);mg.gain.setValueAtTime(0,ac.currentTime);mg.gain.linearRampToValueAtTime(1,ac.currentTime+.6);if(V==='jogo')[0,4,7,12].forEach((n,j)=>tom(F(69+n),ac.currentTime+.05+j*.06,.25,.06,fg,'triangle'))}
-while(prox<ac.currentTime+.25){m.f(passo,prox);prox+=m.sd;passo++}};
-return {ok(){if(!S.efeitos||!ctx())return;const t=ac.currentTime;[76,79,84,88].forEach((n,j)=>tom(F(n),t+j*.055,.28,.16,fg,j===3?'sine':'triangle'));tom(F(100),t+.2,.35,.05,fg);ruido(t+.2,.25,.04,9000,fg)},
-erro(){if(!S.efeitos||!ctx())return;const t=ac.currentTime;tom(196,t,.18,.16,fg,'sawtooth',150);tom(147,t+.17,.38,.17,fg,'sawtooth',90);tom(98,t,.5,.2,fg,'sine',60)},
-musica(){if(!ctx())return;if(!S.musica){mg.gain.cancelScheduledValues(ac.currentTime);mg.gain.linearRampToValueAtTime(0,ac.currentTime+.4);modo='';return}if(!tm){prox=ac.currentTime+.1;tm=setInterval(agenda,90)}modo=''}}})();
+const SOM=(()=>{let ac=null,mg,fg,Bf={},src={},gn={},atual='';const LOOP={menu:40,jogo:64*60/124};
+const init=()=>{if(ac)return;try{ac=new (window.AudioContext||window.webkitAudioContext)();fg=ac.createGain();fg.gain.value=.6;fg.connect(ac.destination);mg=ac.createGain();mg.gain.value=.3;mg.connect(ac.destination)}catch{ac=null;return}
+['menu','acerto','erro','inicio','jogo'].forEach(k=>fetch('sons/'+k+'.mp3').then(r=>r.arrayBuffer()).then(x=>ac.decodeAudioData(x)).then(b=>{Bf[k]=b;if(k==='menu'||k==='jogo'){atual='?';atualiza()}}).catch(()=>{}))};
+const play=(k,v=1)=>{if(!ac||!Bf[k])return;const s=ac.createBufferSource(),g=ac.createGain();g.gain.value=v;s.buffer=Bf[k];s.connect(g);g.connect(fg);s.start()};
+const faixa=k=>{if(src[k]||!Bf[k])return;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=Bf[k];s.loop=true;s.loopStart=0;s.loopEnd=Math.min(LOOP[k],Bf[k].duration);g.gain.value=0;s.connect(g);g.connect(mg);s.start();src[k]=s;gn[k]=g};
+const atualiza=()=>{if(!ac)return;const alvo=S.musica&&!document.hidden?(V==='jogo'?'jogo':'menu'):'';if(alvo===atual)return;const t=ac.currentTime;
+if(alvo==='jogo'&&src.jogo){try{src.jogo.stop(t+.5)}catch{}delete src.jogo}
+for(const k of ['menu','jogo']){if(k===alvo)faixa(k);const g=gn[k];if(!g)continue;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(k===alvo?1:0,t+(k===alvo?.6:.5))}
+if(alvo==='jogo'&&atual==='menu'&&S.efeitos)play('inicio',.8);atual=alvo};
+const acorda=()=>{init();if(ac&&ac.state==='suspended')ac.resume().then(()=>{atual='?';atualiza()})};
+document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden)ac.suspend();else ac.resume();atual='?';atualiza()});
+return {init,acorda,atualiza,ok(){acorda();if(S.efeitos)play('acerto')},erro(){acorda();if(S.efeitos)play('erro',.9)},musica(){acorda();atual='?';atualiza()}}})();
 const DICA={'Primeira viagem':'Jogue qualquer modo até o fim, sem sair no meio.','Turista':'Termine 25 partidas em qualquer modo. O Relâmpago também conta.','Viajante frequente':'Termine 100 partidas em qualquer modo.','Mochileiro':'Acerte 50 bandeiras diferentes em qualquer modo. Cada país acertado é carimbado no álbum.','Colecionador':'Acerte 100 bandeiras diferentes em qualquer modo. Repetir o mesmo país não conta duas vezes.','Volta ao mundo':'Carimbe todas as bandeiras do álbum. Use o filtro Faltam do álbum para ver quais faltam.','Diplomata':'Acerte a capital de 50 países diferentes nos modos Capitais ou De quem é a capital.','Embaixador':'Acerte a capital de 150 países diferentes nos modos Capitais ou De quem é a capital.','Hermano':'Carimbe as 12 bandeiras da América do Sul. Jogue com a região América do Sul.','Pan-americano':'Carimbe todas as bandeiras da América do Norte e Central. Jogue com essa região.','Eurotrip':'Carimbe todas as bandeiras da Europa. Jogue com a região Europa.','Safári':'Carimbe todas as bandeiras da África. Jogue com a região África.','Rota da Seda':'Carimbe todas as bandeiras da Ásia. Jogue com a região Ásia.','Ilhéu':'Carimbe todas as bandeiras da Oceania. Jogue com a região Oceania.','Gabarito':'Acerte 10 de 10 em 5 combinações diferentes de modo, região e dificuldade.','Mestre':'Acerte 10 de 10 em qualquer modo na dificuldade Difícil.','Lenda':'Acerte 10 de 10 no Difícil em 10 combinações diferentes de modo e região.','Fogo':'Termine pelo menos uma partida por dia, 7 dias seguidos.','Incêndio':'Termine pelo menos uma partida por dia, 30 dias seguidos.','Relâmpago':'Faça 20 acertos numa única partida do Relâmpago.','Tempestade':'Faça 40 acertos numa única partida do Relâmpago. Acertos rápidos dão mais tempo.','Certeiro':'Some 1.000 respostas certas em todas as partidas.'};
 const CAPAS=['#8b5cf6','#ff9f1c','#2ec4b6','#ff5d73','#3a86ff','#58cc02'];let vista='todas',S=novo(),V='home',M=null,G=null,ficha=null,zera=false,filtro='mundo',timer=null,auto=null;
 try{const j=JSON.parse(localStorage.getItem('mundi1'));if(j&&'xp' in j)S={...S,...j}}catch{}
@@ -244,7 +236,7 @@ const fila=n=>{const l=mix(P).slice(0,22);return `<div class="fila" style="top:$
 const navi=[['home','Início','<path d="M3 10.5L12 3l9 7.5V21h-6v-6H9v6H3z"/>'],['album','Álbum','<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>'],['perfil','Perfil','<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4-6.5 8-6.5s7 2 8 6.5"/>']];
 const T={
 home:()=>{const n=nivel(S.xp);return `<div class="w"><div class="head"><div><small class="dim">Nível ${n}</small><div class="bar" style="width:120px;margin-top:4px"><i style="width:${S.xp%150/1.5}%"></i></div></div>
-<div class="stat"><span>${ic('<path d="M12 3c4 4 6 7 6 10a6 6 0 0 1-12 0c0-2 1-4 3-5 0 2 1 3 2 3 1-3 1-5 1-8z"/>')}${seq()} ${seq()===1?'dia':'dias'}</span><span>${ic('<rect x="4" y="3" width="16" height="18" rx="2"/>')}${Object.keys(S.alb).length}/${P.length}</span></div></div>
+<div class="stat"><button class="eng" data-a="nav" data-v="config" aria-label="Configurações">${ic('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>')}</button><span>${ic('<path d="M12 3c4 4 6 7 6 10a6 6 0 0 1-12 0c0-2 1-4 3-5 0 2 1 3 2 3 1-3 1-5 1-8z"/>')}${seq()} ${seq()===1?'dia':'dias'}</span><span>${ic('<rect x="4" y="3" width="16" height="18" rx="2"/>')}${Object.keys(S.alb).length}/${P.length}</span></div></div>
 <div class="hero"><div class="flags" aria-hidden="true">${fila(0)}${fila(1)}</div><div class="tx"><h1>${S.nome?'Olá, '+esc(S.nome):P.length+' países para dominar'}</h1><p class="dim">O mundo inteiro cabe no seu bolso.</p></div></div>
 <div class="modos">${Object.entries(MD).map(([k,m])=>{const r=k==='rel'?S.rel:Math.max(0,...Object.entries(S.pt).filter(([a])=>a.startsWith(k+'-')).map(a=>a[1]));return `<button class="modo" data-a="modo" data-v="${k}"><span class="ico">${ic(m[2])}</span><span><h3>${m[0]}</h3><small>${m[1]}</small></span>${r?`<span class="rec">${r}<br><small>${k==='rel'?'acertos':'pts'}</small></span>`:''}${ic('<path d="M9 6l6 6-6 6"/>','chev')}</button>`}).join('')}</div></div>`},
 setup:()=>{const m=MD[M],k=ch(M,S.reg,S.dif),cap=M==='p2c'||M==='c2p',cor=['#ff9f1c','#2ec4b6','#ff5d73','#3a86ff','#8ac926','#8b5cf6'][Object.keys(MD).indexOf(M)];
@@ -297,6 +289,11 @@ ${S.bio?`<p class="bio">${esc(S.bio)}</p>`:`<button class="lk" data-a="nav" data
 <div class="nums3"><div><b>${S.xp}</b>XP</div><div><b>${na}</b>bandeiras</div><div><b>${seq()}</b>${seq()===1?'dia':'dias'}</div></div>
 <div class="lbl">Conquistas · ${ok} de ${C.length}</div><div class="badges">${C.map((c,i)=>{const on=c[2]>=c[3];return `<button class="bd ${on?'on':''}" style="--b:${c[4]}" data-a="conq" data-v="${i}"><span class="md">${ic(c[5])}</span><b>${c[0]}</b>${on?'<small class="feito">Conquistada</small>':`<i class="bp"><i style="width:${Math.max(c[2]?8:0,Math.min(100,c[2]/c[3]*100))}%"></i></i>`}</button>`}).join('')}</div>
 <div class="lbl">Estatísticas</div><div class="grid2">${[[pr+'%','de acertos'],[nc,'capitais'],[S.jog,'partidas'],[S.rel,'recorde relâmpago']].map(a=>`<div class="card"><b>${a[0]}</b><small class="dim">${a[1]}</small></div>`).join('')}</div></div>`},
+config:()=>`<div class="w"><div class="gtop"><button data-a="nav" data-v="home" aria-label="Voltar">${ic('<path d="M15 6l-6 6 6 6"/>')}</button><h1 style="flex:1;font-size:22px">Configurações</h1></div>
+<div class="lbl">Som</div><div class="card" style="padding:4px 14px">${[['efeitos','Efeitos de acerto e erro'],['musica','Música de fundo']].map(([k,l])=>`<button class="tg" data-a="som" data-v="${k}" aria-pressed="${!!S[k]}"><span>${l}</span><i></i></button>`).join('')}</div>
+<div class="lbl">Tema</div><div class="seg">${[['claro','Claro'],['escuro','Escuro'],['auto','Sistema']].map(t=>`<button data-a="tema" data-v="${t[0]}" aria-pressed="${S.tema===t[0]}">${t[1]}</button>`).join('')}</div>
+<div style="margin-top:18px"><button class="lk" data-a="abertura">Ver abertura</button>${zera?`<p>Apagar todo o progresso deste aparelho?</p><div class="seg" style="grid-template-columns:1fr 1fr;margin-top:8px"><button data-a="zerar" style="color:var(--no)">Apagar tudo</button><button data-a="naozera">Cancelar</button></div>`:`<button class="lk" data-a="pedezera">Recomeçar do zero</button>`}</div>
+<p class="dim" style="margin-top:20px;text-align:center"><small>Diversão com Bandeiras · Wox 404<br>Sons: instrumentos FluidR3 (licença MIT)</small></p></div>`,
 editar:()=>`<div class="w"><div class="gtop"><button data-a="nav" data-v="perfil" aria-label="Voltar">${ic('<path d="M15 6l-6 6 6 6"/>')}</button><h1 style="flex:1;font-size:22px">Editar perfil</h1></div>
 <div class="av ed2">${S.foto?`<img src="${S.foto}" alt="Sua foto">`:`<span>${esc((S.nome||'?').trim().slice(0,1).toUpperCase()||'?')}</span>`}</div>
 <div style="display:flex;gap:8px;justify-content:center;margin-bottom:6px"><label class="sec" for="foto" style="width:auto;padding:10px 16px;cursor:pointer">Escolher foto</label>${S.foto?'<button class="sec" style="width:auto;padding:10px 16px" data-a="semfoto">Remover</button>':''}</div><input type="file" id="foto" accept="image/*" hidden>
@@ -305,10 +302,7 @@ editar:()=>`<div class="w"><div class="gtop"><button data-a="nav" data-v="perfil
 <div class="lbl">Nacionalidade</div><select id="nac"><option value="">Prefiro não dizer</option>${[...P].sort((a,b)=>a.n.localeCompare(b.n)).map(p=>`<option value="${p.id}" ${S.nac===p.id?'selected':''}>${esc(p.n)}</option>`).join('')}</select>
 <div class="lbl">Bio</div><input id="bio" maxlength="80" autocomplete="off" placeholder="Ex.: Viciado em bandeiras da África" value="${esc(S.bio||'')}">
 <div class="lbl">Cor da capa</div><div class="cores2">${CAPAS.map(c=>`<button data-a="capa" data-v="${c}" style="background:${c}" aria-label="Cor ${c}" aria-pressed="${S.capa===c}"></button>`).join('')}</div>
-<div class="lbl">Som</div><div class="card" style="padding:4px 14px">${[['efeitos','Efeitos de acerto e erro'],['musica','Música de fundo']].map(([k,l])=>`<button class="tg" data-a="som" data-v="${k}" aria-pressed="${!!S[k]}"><span>${l}</span><i></i></button>`).join('')}</div>
-<div class="lbl">Tema</div><div class="seg">${[['claro','Claro'],['escuro','Escuro'],['auto','Sistema']].map(t=>`<button data-a="tema" data-v="${t[0]}" aria-pressed="${S.tema===t[0]}">${t[1]}</button>`).join('')}</div>
 <button class="go" style="margin-top:22px" data-a="nav" data-v="perfil">Pronto</button>
-<div style="margin-top:18px"><button class="lk" data-a="abertura">Ver abertura</button>${zera?`<p>Apagar todo o progresso deste aparelho?</p><div class="seg" style="grid-template-columns:1fr 1fr;margin-top:8px"><button data-a="zerar" style="color:var(--no)">Apagar tudo</button><button data-a="naozera">Cancelar</button></div>`:`<button class="lk" data-a="pedezera">Recomeçar do zero</button>`}</div>
 <p class="dim" style="margin-top:20px;text-align:center"><small>Diversão com Bandeiras · Wox 404</small></p></div>`};
 
 const jogo=()=>{const q=G.q,f=G.res!=null,x=q.x,tt={b2n:'Que país é este?',n2b:`Qual é a bandeira de <em>${esc(x.n)}</em>?`,p2c:`Qual é a capital de <em>${esc(x.n)}</em>?`,c2p:`<em>${esc(x.c)}</em> é capital de qual país?`,cor:`Quais são as cores da bandeira de <em>${esc(x.n)}</em>?`}[q.t];
@@ -348,7 +342,7 @@ const sai=()=>{d.classList.add('fora');setTimeout(()=>{d.remove();URL.revokeObje
 d.onclick=e=>{const c=e.target.dataset.c;if(c==='no')sai();if(c==='ok'){const sc=base*z,cv=document.createElement('canvas');cv.width=cv.height=320;cv.getContext('2d').drawImage(im,-x/sc,-y/sc,L/sc,L/sc,0,0,320,320);S.foto=cv.toDataURL('image/jpeg',.85);salva();sai();R()}}};
 im.src=u};
 const app=document.getElementById('app');let ult='';
-const R=()=>{tema();clearTimeout(auto);const k=V+(G?G.i:'')+filtro,y=app.querySelector('main')?.scrollTop||0,at={setup:'home',fim:'home',editar:'perfil'}[V]||V;
+const R=()=>{tema();clearTimeout(auto);const k=V+(G?G.i:'')+filtro,y=app.querySelector('main')?.scrollTop||0,at={setup:'home',fim:'home',editar:'perfil',config:'home'}[V]||V;
 app.innerHTML=V==='jogo'?jogo():`<main>${T[V]()}</main><nav aria-label="Menu"><div>${navi.map(n=>`<button data-a="nav" data-v="${n[0]}" ${at===n[0]?'aria-current="page"':''}>${ic(n[2])}${n[1]}</button>`).join('')}</div></nav>`;
 if(conq!=null&&CL[conq]){const c=CL[conq],on=c[2]>=c[3];app.insertAdjacentHTML('beforeend',`<div class="sheet"><div role="dialog" aria-label="Conquista"><div class="w"><span class="md big" style="--b:${c[4]}">${ic(c[5])}</span><h2>${c[0]}</h2><p class="dim" style="margin-top:2px">${on?'Conquistada!':c[1]}</p>
 <div class="cur" style="text-align:left"><b>Como conseguir</b>${DICA[c[0]]||c[1]}</div><div class="head" style="margin:16px auto 6px;max-width:420px"><small class="dim">Progresso</small><b>${Math.min(c[2],c[3])} de ${c[3]}</b></div><div class="bar" style="max-width:420px;margin:auto"><i style="width:${Math.min(100,c[2]/c[3]*100)}%;background:${c[4]}"></i></div>
@@ -357,7 +351,7 @@ if(regmenu){const cap=M==='p2c'||M==='c2p';app.insertAdjacentHTML('beforeend',`<
 if(ficha){const p=P.find(a=>a.id===ficha),on=S.alb[p.id];app.insertAdjacentHTML('beforeend',`<div class="sheet"><div role="dialog" aria-label="Ficha do país"><div class="w">${flag(p,on?'Bandeira de '+p.n:'Bandeira bloqueada',on?'':'off')}
 ${on?`<h2>${esc(p.n)}</h2><p class="dim" style="margin:4px 0 10px">${p.c?'Capital: <b style="color:var(--ink)">'+esc(p.c)+'</b> · ':''}${regL(p.r)} · Hemisfério ${p.h==='n'?'Norte':'Sul'}</p><div style="display:flex;justify-content:center">${coresHTML(p.k)}</div>${CUR[p.id]?`<div class="cur"><b>Você sabia?</b>${esc(CUR[p.id])}</div>`:''}`:`<h2>Ainda bloqueada</h2><p class="dim">Acerte esta bandeira numa partida de ${regL(p.r)} para ver o nome, a capital e uma curiosidade.</p>`}
 <button class="go" style="margin-top:18px" data-a="fechaficha">Fechar</button></div></div></div>`);app.querySelector('.sheet .fl.off')&&(app.querySelector('.sheet .fl.off').style.cssText='filter:grayscale(1);opacity:.25')}
-if(V==='jogo'&&G)G.anim=0;if(k===ult&&app.querySelector('main'))app.querySelector('main').scrollTop=y;ult=k;relogio();
+if(V==='jogo'&&G)G.anim=0;SOM.atualiza();if(k===ult&&app.querySelector('main'))app.querySelector('main').scrollTop=y;ult=k;relogio();
 if(V==='jogo'&&G.res===true&&!G.sai)auto=setTimeout(avanca,750)};
 
 // ---------- tempo ----------
@@ -387,7 +381,7 @@ prox:()=>{if(G.res==null)return false;if(M==='rel'){if(Date.now()>=G.fimEm){acab
 sair:()=>{G.sai=true;G.rr=G.fimEm-Date.now();G.acum=decorrido();G.pausa=true;G.resto=G.lim-Date.now()},fica:()=>{G.sai=false;if(M==='rel')G.fimEm=Date.now()+G.rr;G.pausa=false;G.ini=Date.now();G.lim=Date.now()+Math.max(0,G.resto)},saiu:()=>{G=null;V='setup'},
 filtro:v=>{filtro=v},vista:v=>{vista=v},capa:v=>{S.capa=v;salva()},som:v=>{S[v]=!S[v];salva();if(v==='musica')SOM.musica();else if(S.efeitos)SOM.ok()},semfoto:()=>{S.foto=''},ficha:v=>{ficha=v},fechaficha:()=>{ficha=null;conq=null},conq:v=>{conq=+v},regmenu:()=>{regmenu=true},tema:v=>{S.tema=v;salva()},abertura:()=>{abertura()},
 pedezera:()=>{zera=true},naozera:()=>{zera=false},zerar:()=>{S=novo();zera=false;salva()}};
-let somIni=0;document.addEventListener('pointerdown',()=>{if(!somIni){somIni=1;SOM.musica()}},true);app.addEventListener('click',e=>{if(e.target.classList.contains('sheet')){fecha();return}const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,v=b.dataset.v;if(a==='fechaficha'){fecha();return}if(a==='prox'){avanca();return}if(a==='reg'&&regmenu){S.reg=v;salva();fecha();return}if(X[a](v)===false)return;R();
+document.addEventListener('pointerdown',()=>SOM.acorda(),true);app.addEventListener('click',e=>{if(e.target.classList.contains('sheet')){fecha();return}const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,v=b.dataset.v;if(a==='fechaficha'){fecha();return}if(a==='prox'){avanca();return}if(a==='reg'&&regmenu){S.reg=v;salva();fecha();return}if(X[a](v)===false)return;R();
 const f=a==='resp'?app.querySelector('[data-a=prox]'):a==='ficha'?app.querySelector('.sheet .go'):null;f?.focus({preventScroll:true})});
 app.addEventListener('input',e=>{const t=e.target;if(['nome','idade','bio'].includes(t.id)){S[t.id]=t.value.slice(0,t.id==='idade'?3:80);salva()}});
 app.addEventListener('change',e=>{const t=e.target;if(t.id==='nac'){S.nac=t.value;salva()}if(t.id==='foto'&&t.files[0]){corte(t.files[0]);t.value=''}});
@@ -399,8 +393,8 @@ window.__q=()=>G&&G.q;
 
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({S,V,M,filtro}));
-const ini=async d=>{const r=await fetch('paises.json');P=await r.json();try{CUR=await (await fetch('curiosidades.json')).json()}catch{}for(const p of P)B[p.id]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(p.svg);
-if(d&&d.S){S={...novo(),...d.S};M=d.M;filtro=d.filtro||'mundo';V=d.V==='jogo'||d.V==='fim'?'home':d.V;R()}else{abertura();R()}};
+const ini=async d=>{if(!(d&&d.S))abertura();SOM.init();const r=await fetch('paises.json');P=await r.json();try{CUR=await (await fetch('curiosidades.json')).json()}catch{}for(const p of P)B[p.id]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(p.svg);
+if(d&&d.S){S={...novo(),...d.S};M=d.M;filtro=d.filtro||'mundo';V=d.V==='jogo'||d.V==='fim'?'home':d.V;R()}else R()};
 hot?.ready?hot.ready(ini):ini(hot?.data);
 }</script>
 </body></html>
