@@ -1,0 +1,21 @@
+name: 🗺️ Dado errado de país
+description: Nome, capital, cor ou curiosidade de algum país está errado
+labels: [dados]
+body:
+  - type: input
+    id: pais
+    attributes:
+      label: Qual país?
+    validations:
+      required: true
+  - type: textarea
+    id: erro
+    attributes:
+      label: O que está errado e qual é o certo?
+    validations:
+      required: true
+  - type: input
+    id: fonte
+    attributes:
+      label: Fonte
+      description: Um link que confirme a informação.

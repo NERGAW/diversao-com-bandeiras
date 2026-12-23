@@ -1,0 +1,14 @@
+name: 💡 Ideia
+description: Sugira um modo, uma conquista ou qualquer melhoria
+labels: [ideia]
+body:
+  - type: textarea
+    id: ideia
+    attributes:
+      label: Qual é a sua ideia?
+    validations:
+      required: true
+  - type: textarea
+    id: porque
+    attributes:
+      label: Por que ela deixaria o jogo mais divertido?

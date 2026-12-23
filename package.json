@@ -1,14 +1,14 @@
 {
-  "name": "app",
+  "name": "diversao-com-bandeiras",
   "version": "1.0.0",
-  "description": "",
+  "description": "Diversão com Bandeiras: jogo de geografia com bandeiras, capitais e cores de 197 países. Wox 404.",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "author": "Wox 404",
+  "license": "MIT",
   "dependencies": {
     "@capacitor/android": "^9.2.0",
     "@capacitor/cli": "^8.7.1",
@@ -17,5 +17,6 @@
   },
   "devDependencies": {
     "@capacitor/assets": "^4.0.0"
-  }
+  },
+  "private": true
 }

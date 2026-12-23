@@ -1,0 +1,20 @@
+name: 🐛 Erro
+description: Algo não funcionou como devia
+labels: [erro]
+body:
+  - type: textarea
+    id: oque
+    attributes:
+      label: O que aconteceu?
+      description: Conte o passo a passo e, se puder, mande um print.
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: O que você esperava que acontecesse?
+  - type: input
+    id: aparelho
+    attributes:
+      label: Celular e versão do Android
+      placeholder: Ex.: Samsung A54, Android 14
